@@ -1,0 +1,6 @@
+# Local editor / tooling
+.claude/
+
+# Original source images (duplicated as img/teaser_1.png and img/teaser_2.jpg)
+Image1.png
+Image2.jpg

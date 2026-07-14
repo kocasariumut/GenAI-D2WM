@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Generative AI - From Diffusion to World Models</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Practical course: Generative AI - From Diffusion to World Models. Visual Computing Group, Prof. Matthias Nießner, TUM.">
+
+    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- ── Header / Navbar ──────────────────────────────────────────── -->
+    <br>
+    <div class="header clearfix" style="height:10%">
+        <nav class="navbar navbar-light" style="padding:0">
+            <div class="navbar-brand">
+                <ul class="nav nav-pills float-left">
+                    <li class="nav-item" style="margin-right:10px">
+                        <img src="img/TUM_Logo_blau_rgb_p.png" style="width:100px" alt="TUM Logo">
+                    </li>
+                    <li class="nav-item">
+                        <span>
+                            <div>Visual Computing Group</div>
+                            <div style="font-size:0.9rem">Prof. Matthias Nießner</div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <ul class="nav nav-pills float-right" style="align-items:center">
+                <li class="nav-item"><a class="nav-link" href="https://www.niessnerlab.org/index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.niessnerlab.org/publications.html">Publications</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.niessnerlab.org/teaching.html">Teaching</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://niessner.github.io/student-topics">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://application.vc.in.tum.de/">Openings</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.niessnerlab.org/team.html">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://www.niessnerlab.org/contact.html">Contact</a></li>
+                <li class="nav-item" style="margin-left:6px"><a href="https://www.facebook.com/matthias.niessner" class="fa fa-facebook" style="padding:0 7px; font-size:1.2rem"></a></li>
+                <li class="nav-item"><a href="https://twitter.com/MattNiessner" class="fa fa-twitter" style="padding:0 7px; font-size:1.2rem"></a></li>
+                <li class="nav-item"><a href="https://www.youtube.com/channel/UCXN2nYjVT0cR9G61RPEzK5Q" class="fa fa-youtube" style="padding:0 7px; font-size:1.2rem"></a></li>
+            </ul>
+        </nav>
+    </div>
+    <br>
+    <h1>Generative AI - From Diffusion to World Models (IN2106, IN40038)</h1>
+    <br>
+
+    <!-- ── Teasers ──────────────────────────────────────────────────── -->
+    <img src="img/teaser_1.png" alt="Generative AI teaser 1" style="width:100%; height:auto" class="d-block mb-4">
+    <img src="img/teaser_2.jpg" alt="Generative AI teaser 2" style="width:100%; height:auto" class="d-block mb-4">
+
+    <div style="text-align:justify">
+
+        <p>Welcome to the Generative AI - From Diffusion to World Models practical course!</p>
+
+        <div class="alert alert-warning" role="alert">
+            <strong>&#9888; Application form:</strong> Please fill out the <a href="https://forms.gle/MkdQicwcveqEyA3R8">application form</a> by <strong>15.07.2026</strong>. It is mandatory to fill out the form for acceptance.
+        </div>
+
+        <p>Generative AI has rapidly evolved from image synthesis to full-fledged world modeling, enabling machines to generate, reconstruct, and reason about complex visual and physical environments. This practical course provides an in-depth, hands-on introduction to modern generative models, spanning diffusion models, autoregressive transformers, feed-forward reconstruction networks, and world models.</p>
+
+        <p>In the spirit of learning by doing, students will implement and extend state-of-the-art generative methods drawn from recent top-tier research. The course emphasizes both conceptual understanding and practical implementation, with a strong focus on visual computing, representation learning, and generation.</p>
+
+        <!-- ── General Course Structure ───────────────────────────── -->
+        <h2 id="course-structure">General Course Structure</h2>
+        <br>
+        <p>Students will work in small teams on a semester-long research project. Each team is supervised by PhD students actively working in the field of generative AI. Projects are typically inspired by recent research papers and involve reproducing, analyzing, and extending published methods.</p>
+        <p>The course structure includes:</p>
+        <ul>
+            <li>Mandatory weekly meetings to report progress and discuss challenges</li>
+            <li>Dedicated communication channels for technical and conceptual support</li>
+            <li>Independent literature study and experimental work</li>
+            <li>Final project presentation</li>
+            <li>Submission of a technical report documenting methodology, experiments, and results</li>
+        </ul>
+        <p>Implementation will primarily use <strong>Python</strong> and <strong>PyTorch</strong>.</p>
+        <br>
+
+        <!-- ── Project Topics ─────────────────────────────────────── -->
+        <h2 id="project-topics">Project Topics</h2>
+        <br>
+        <p>Possible project topics include (but are not limited to):</p>
+        <ul>
+            <li><strong>Diffusion Models for Image and Video Generation</strong> (e.g., DDPMs, Latent Diffusion, Stable Diffusion-style architectures)</li>
+            <li><strong>Conditional and Controllable Generation</strong> (e.g., text-to-image/video, layout- or geometry-conditioned diffusion)</li>
+            <li><strong>Generative Video Models</strong> (e.g., temporal diffusion, video transformers)</li>
+            <li><strong>World Models and Simulation Learning</strong> (e.g., Dreamer-style models, latent dynamics models)</li>
+            <li><strong>Generative Models for 3D Content</strong> (e.g., diffusion for NeRFs, 3D Gaussian Splatting, meshes, point clouds)</li>
+            <li><strong>Multimodal Generative Models</strong> (e.g., vision–language models, audio-visual generation)</li>
+            <li><strong>Scene Generation Methods</strong> (e.g., Text2Room, WorldExplorer)</li>
+            <li><strong>Face Generation, Reconstruction and Animation</strong> (e.g., FlexAvatar, Wan-Animate, NPGA, FaceAnything)</li>
+            <li><strong>Feed-Forward Reconstruction</strong> (e.g., VGGT, Depth Anything 3)</li>
+        </ul>
+        <br>
+
+        <!-- ── Objective ──────────────────────────────────────────── -->
+        <h2 id="objective">Objective</h2>
+        <br>
+        <p>The goal of this practical course is to enable students to:</p>
+        <ul>
+            <li>Understand the theoretical foundations of modern generative models</li>
+            <li>Implement and experiment with state-of-the-art diffusion and world models</li>
+            <li>Critically read and analyze current research papers</li>
+            <li>Develop research-oriented skills relevant for Master's thesis and PhD-level work</li>
+            <li>Gain hands-on experience with large-scale deep learning systems</li>
+        </ul>
+        <p>The course is particularly suited for students interested in research careers in AI, Machine Learning, Computer Vision, or Robotics.</p>
+        <br>
+
+        <!-- ── Prerequisites ──────────────────────────────────────── -->
+        <h2 id="prerequisites">Prerequisites</h2>
+        <br>
+        <p>Previous knowledge expected:</p>
+        <ul>
+            <li><a href="https://niessner.github.io/I2DL/">IN2346 - Introduction to Deep Learning</a></li>
+            <li>Good knowledge of 3D computer vision is required; prior completion of related courses is strongly recommended.</li>
+            <li>Solid background in Machine Learning and Linear Algebra</li>
+            <li>Proficient programming skills in Python</li>
+            <li>Prior experience with <strong>PyTorch</strong> (required)</li>
+        </ul>
+        <br>
+
+        <!-- ── Registration ───────────────────────────────────────── -->
+        <h2 id="registration">Course Criteria and Registration</h2>
+        <br>
+        <ul>
+            <li>For registration you have to be identified in TUMonline as a student.</li>
+            <li>Registration via TUM's matching system: <a href="https://matching.in.tum.de/">https://matching.in.tum.de/</a></li>
+            <li>Additionally, fill out the application form by <strong>15.07.2026</strong>. It is mandatory to fill out the form for acceptance: <a href="https://forms.gle/MkdQicwcveqEyA3R8">https://forms.gle/MkdQicwcveqEyA3R8</a></li>
+        </ul>
+        <br>
+
+        <!-- ── Contact ────────────────────────────────────────────── -->
+        <h2 id="contact-us">Contact Us</h2>
+        <br>
+        <p>If you have any questions regarding the organization of the course, do not hesitate to contact us. For content-related questions, we will use the dedicated communication channels announced at the start of the course.</p>
+        <br>
+
+    </div>
+
+    <!-- ── People ───────────────────────────────────────────────────── -->
+    <h2>People</h2>
+    <br>
+    <section class="lecture-people people">
+        <div class="row justify-content-center" id="people-row">
+            <div class="col-lg-4 col-md-6 text-center" style="margin-top:10px; margin-bottom:10px">
+                <a href="https://kocasariumut.github.io/">
+                    <img class="rounded-circle" src="img/people/umut_kocasari.jpg" style="width:140px; height:140px; object-fit:cover; margin-top:1vw; margin-bottom:6px" alt="Umut Kocasarı">
+                </a>
+                <h5 class="person-name"><a href="https://kocasariumut.github.io/">Umut Kocasarı</a></h5>
+            </div>
+            <div class="col-lg-4 col-md-6 text-center" style="margin-top:10px; margin-bottom:10px">
+                <a href="https://robinborth.com">
+                    <img class="rounded-circle" src="img/people/robin_borth.jpeg" style="width:140px; height:140px; object-fit:cover; margin-top:1vw; margin-bottom:6px" alt="Robin Borth">
+                </a>
+                <h5 class="person-name"><a href="https://robinborth.com">Robin Borth</a></h5>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Future Semesters ─────────────────────────────────────────── -->
+    <br>
+    <h2 id="future-semesters">Future Semesters</h2>
+    <br>
+    <p>This practical course will be offered in SS27 as well.</p>
+
+</div>
+<!-- /container -->
+<br>
+<br>
+
+</body>
+
+</html>
